@@ -1,55 +1,13 @@
 function createPublicationCard(publication)
 {
-  const article = document.createElement("article");
-  article.className = "entry-card";
+  const metaHtml = [
+    formatPeople(publication.authors),
+    escapeHtml(publication.venue?.short),
+    escapeHtml(formatMonth(publication.date)),
+    publication.status && publication.status !== "published" ? escapeHtml(publication.status) : "",
+  ].filter(Boolean).join(" · ");
 
-  const pageHref = publication.page || "#";
-  const codeHref = publication.assets?.code || null;
-  const paperHref = publication.assets?.paper || null;
-  const posterHref = publication.assets?.poster || null;
-  const slideHref = publication.assets?.slide || null;
-  const demoHref = publication.demo?.url || null;
-  const keywordText = (publication.keywords || []).join(", ");
-
-  const metaParts = [
-    publication.year,
-    publication.venue
-  ].filter(Boolean);
-
-  article.innerHTML = `
-    <div class="entry-main">
-      <div class="entry-headline">
-        <h3>
-          <a class="text-link strong" href="${pageHref}">${publication.title || ""}</a>
-        </h3>
-        ${metaParts.length ? `<p class="meta">${metaParts.join(" · ")}</p>` : ""}
-      </div>
-
-      <p>${publication.summary || ""}</p>
-
-      <p class="keyword-line">
-        <strong>Keywords:</strong> ${keywordText || "—"}
-      </p>
-
-      <div class="link-row">
-        ${createLinkChip("Paper", paperHref)}
-        ${createLinkChip("Poster", posterHref)}
-        ${createLinkChip("Slides", slideHref)}
-        ${createLinkChip("Code", codeHref)}
-        ${createLinkChip("Demo", demoHref)}
-        ${createCitationButton()}
-      </div>
-    </div>
-  `;
-
-  const citationBtn = article.querySelector(".citation-open");
-  if (citationBtn) {
-    citationBtn.addEventListener("click", () => {
-      openCitationModal(publication.title, publication.citation || "");
-    });
-  }
-
-  return article;
+  return createItemCard("publications", publication, metaHtml);
 }
 
 function getPublicationCategoryFromUrl()
@@ -85,11 +43,8 @@ function renderPublicationTypeGroups(container, items)
 {
   if (!container) return;
 
-  const conferences = items.filter(item => item.type === "conference");
-  const journals = items.filter(item => item.type === "journal");
-
-  const conferenceGroup = createPublicationTypeGroup("Conference", conferences);
-  const journalGroup = createPublicationTypeGroup("Journal", journals);
+  const conferenceGroup = createPublicationTypeGroup("Conference", items.filter(item => item.type === "conference"));
+  const journalGroup = createPublicationTypeGroup("Journal", items.filter(item => item.type === "journal"));
 
   if (conferenceGroup) container.appendChild(conferenceGroup);
   if (journalGroup) container.appendChild(journalGroup);
@@ -113,54 +68,32 @@ function createPublicationScopeBlock(scopeTitle, items)
 
 function renderPublicationPage()
 {
-  if (typeof publications === "undefined")
-  {
-    console.error("publications is not defined");
-    return;
-  }
-
   const container = document.getElementById("publications-container");
   if (!container) return;
 
+  const publications = sortByDateDesc(getVisibleItems("publications"));
   const category = getPublicationCategoryFromUrl();
   const titleEl = document.getElementById("publications-title");
   const descEl = document.getElementById("publications-description");
 
   container.innerHTML = "";
 
-  let filtered = publications;
-
-  if (category === "international")
+  if (category === "international" || category === "domestic")
   {
-    filtered = publications.filter(pub => pub.category === "international");
+    const label = category === "international" ? "International" : "Domestic";
 
-    if (titleEl) titleEl.textContent = "International Publications";
-    if (descEl) descEl.textContent = "International publications grouped by conference and journal.";
-    
-    renderPublicationTypeGroups(container, filtered);
+    if (titleEl) titleEl.textContent = `${label} Publications`;
+    if (descEl) descEl.textContent = `${label} publications grouped by conference and journal.`;
+
+    renderPublicationTypeGroups(container, publications.filter(pub => pub.category === category));
     return;
   }
-  else if (category === "domestic")
-  {
-    filtered = publications.filter(pub => pub.category === "domestic");
 
-    if (titleEl) titleEl.textContent = "Domestic Publications";
-    if (descEl) descEl.textContent = "Domestic publications grouped by conference and journal.";
+  if (titleEl) titleEl.textContent = "Publications";
+  if (descEl) descEl.textContent = "Domestic and international publications grouped by conference and journal.";
 
-    renderPublicationTypeGroups(container, filtered);
-    return;
-  }
-  else
-  {
-    if (titleEl) titleEl.textContent = "Publications";
-    if (descEl) descEl.textContent = "Domestic and international publications grouped by conference and journal.";
-  }
-
-  const internationalPubs = publications.filter(pub => pub.category === "international");
-  const domesticPubs = publications.filter(pub => pub.category === "domestic");
-
-  const internationalBlock = createPublicationScopeBlock("International", internationalPubs);
-  const domesticBlock = createPublicationScopeBlock("Domestic", domesticPubs);
+  const internationalBlock = createPublicationScopeBlock("International", publications.filter(pub => pub.category === "international"));
+  const domesticBlock = createPublicationScopeBlock("Domestic", publications.filter(pub => pub.category === "domestic"));
 
   if (internationalBlock) container.appendChild(internationalBlock);
   if (domesticBlock) container.appendChild(domesticBlock);
@@ -168,21 +101,14 @@ function renderPublicationPage()
 
 function renderSelectedPublications()
 {
-  if (typeof publications === "undefined")
-  {
-    return;
-  }
-
   const selectedContainer = document.getElementById("selected-publications");
-  if (!selectedContainer)
-  {
-    return;
-  }
+  if (!selectedContainer) return;
 
   selectedContainer.innerHTML = "";
 
-  const selectedPublications = publications.filter(pub => pub.selected);
-  selectedPublications.forEach(pub => {selectedContainer.appendChild(createPublicationCard(pub));});
+  sortByDateDesc(getVisibleItems("publications"))
+    .filter(pub => pub.selected)
+    .forEach(pub => selectedContainer.appendChild(createPublicationCard(pub)));
 }
 
 document.addEventListener("DOMContentLoaded", () => {

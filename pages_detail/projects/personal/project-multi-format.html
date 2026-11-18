@@ -26,18 +26,23 @@
 
         <div class="detail-metadata project-meta-grid">
           <div class="meta-block">
-            <span class="meta-label">Year</span>
-            <p class="meta" id="project-year"></p>
+            <span class="meta-label">Period</span>
+            <p class="meta" id="project-period"></p>
+          </div>
+          <div class="meta-block">
+            <span class="meta-label">Members</span>
+            <p class="meta" id="project-members"></p>
           </div>
           <div class="meta-block">
             <span class="meta-label">Organization</span>
             <p class="meta" id="project-organization"></p>
           </div>
           <div class="meta-block">
-            <span class="meta-label">Region</span>
-            <p class="meta" id="project-region"></p>
+            <span class="meta-label">Role</span>
+            <p class="meta" id="project-role"></p>
           </div>
         </div>
+
 
         <p class="keyword-line">
           <strong>Keywords:</strong> <span id="project-keyword-text"></span>
@@ -66,7 +71,7 @@
           This section may need multiple related figures rather than a single image.
         </p>
 
-        <div class="figure-group" data-fig-indices="0,1"></div>
+        <div class="figure-group" data-figs="0,1"></div>
       </section>
 
       <section class="section">
@@ -85,7 +90,7 @@
           This section uses only one figure from the same project figure pool.
         </p>
 
-        <div class="figure-group" data-fig-indices="2"></div>
+        <div class="figure-group" data-figs="2"></div>
       </section>
 
       <section class="section" id="demo-section">
@@ -100,13 +105,11 @@
   <script src="../../../scripts/include.js"></script>
   <script src="../../../scripts/main.js"></script>
   <script src="../../../data/projects.js"></script>
+  <script src="../../../data/publications.js"></script>
   <script src="../../../scripts/render_detail.js"></script>
   <script src="../../../scripts/render_projects_detail.js"></script>
   <script>
-    document.addEventListener("DOMContentLoaded", () => {
-      renderProjectDetailById("format-project");
-      renderFigureGroups("format-project");
-    });
+    document.addEventListener("DOMContentLoaded", renderProjectDetailFromCurrentPage);
   </script>
 </body>
 </html>

@@ -88,7 +88,7 @@
           is applied to improve measurement stability during real-time operation.
         </p>
 
-        <div class="figure-group" data-fig-indices="0,1"></div>
+        <div class="figure-group" data-figs="0,1"></div>
       </section>
 
       <section class="section">
@@ -101,7 +101,7 @@
           makes it easier to integrate tactile sensing into distributed ROS-based workflows.
         </p>
 
-        <div class="figure-group" data-fig-indices="2"></div>
+        <div class="figure-group" data-figs="2"></div>
       </section>
 
       <section class="section">
@@ -131,14 +131,12 @@
 
   <script src="../../../scripts/include.js"></script>
   <script src="../../../scripts/main.js"></script>
+  <script src="../../../data/projects.js"></script>
   <script src="../../../data/publications.js"></script>
   <script src="../../../scripts/render_detail.js"></script>
   <script src="../../../scripts/render_publications_detail.js"></script>
   <script>
-    document.addEventListener("DOMContentLoaded", () => {
-      renderPublicationDetailFromCurrentPage();
-      renderPublicationFigureGroupsFromCurrentPage();
-    });
+    document.addEventListener("DOMContentLoaded", renderPublicationDetailFromCurrentPage);
   </script>
 </body>
 </html>
