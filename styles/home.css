@@ -1,0 +1,46 @@
+/* styles/home.css 의 사진/상단 레이아웃 관련 규칙을 이 내용으로 교체
+   구조: .hero > img.hero__photo + div.hero__body
+   - 좌: 사진 (원본 비율, 라운드 없음)
+   - 우: 이름 · Bio · 칩 · Research Focus
+   - .hero 다음 섹션들은 사진 아래까지 전체 폭 사용 */
+
+.hero {
+  display: grid;
+  grid-template-columns: clamp(150px, 18vw, 220px) minmax(0, 1fr);
+  column-gap: 2rem;
+  align-items: start;   /* 사진을 상단에 맞춤 */
+  margin-top: 2rem;     /* 상단 영역과의 간격 */
+}
+
+.hero__photo {
+  display: block;
+  width: 100%;
+  height: auto;         /* 원본 비율 유지 */
+  border-radius: 0;
+}
+
+.hero__body {
+  min-width: 0;         /* 긴 텍스트가 그리드 밖으로 넘치지 않도록 */
+}
+
+/* hero 아래 간격 축소 */
+.hero__body > :last-child { margin-bottom: 0; }
+.hero + .section-block { margin-top: 3rem; } /* 이 값으로 간격 조절 */
+
+/* 본문 첫 요소가 사진 상단과 같은 높이에서 시작하도록 */
+.hero__body > :first-child {
+  margin-top: 0;
+  padding-top: 0;
+}
+
+@media (max-width: 640px) {
+  .hero {
+    grid-template-columns: 1fr;
+    row-gap: 1.25rem;
+    margin-top: 1.25rem;
+  }
+
+  .hero__photo {
+    max-width: 160px;
+  }
+}

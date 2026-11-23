@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>wjdqjawns_portfolio_home</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/styles/base.css" />
+  <link rel="stylesheet" href="/styles/layout.css" />
+  <link rel="stylesheet" href="/styles/components.css" />
+  <link rel="stylesheet" href="/styles/pages.css" />
+  <link rel="stylesheet" href="/styles/home.css" />
+</head>
+
+<body>
+  <div class="site-shell">
+    <header id="topbar" data-base="."></header>
+
+    <main class="page-shell">
+      <section class="page-header">
+        <p class="eyebrow">Home</p>
+        <h1 class="page-title">Beomjun Chung</h1>
+        <p class="page-subtitle">
+          Embedded systems, robotics, and satellite engineering. Focused on low-level system development and control.
+        </p>
+
+        <div class="link-row compact">
+          <a class="chip" href="/pages/about.html">About</a>
+          <!-- <a class="chip" href="/pages/research.html">Research</a> -->
+          <a class="chip" href="/pages/projects.html">Projects</a>
+          <a class="chip" href="/pages/publications.html">Publications</a>
+          <a class="chip" href="/pages/media.html">Media</a>
+          <a class="chip" href="/pages/contact.html">Contact</a>
+        </div>
+      </section>
+
+      <section class="section-block note-block">
+        <h2 class="section-title">Research Focus</h2>
+        <p>
+          My work focuses on low-level system development, robotics simulation, and embedded communication architectures. I am particularly interested in control systems, system integration, and CubeSat engineering.
+        </p>
+      </section>
+
+      <section class="section-block note-block">
+        <h2 class="section-title">Academic Activity</h2>
+        <p>
+          My work focuses on low-level system development, robotics simulation, and embedded communication architectures. I am particularly interested in control systems, system integration, and CubeSat engineering.
+        </p>
+      </section>
+
+      <section class="section-block">
+        <div class="section-head">
+          <h2 class="section-title">Selected Projects</h2>
+          <a class="section-link" href="/pages/projects.html">All projects</a>
+        </div>
+        <div id="selected-projects" class="stack-lg"></div>
+      </section>
+
+      <section class="section-block">
+        <div class="section-head">
+          <h2 class="section-title">Selected Publications</h2>
+          <a class="section-link" href="/pages/publications.html">All publications</a>
+        </div>
+        <div id="selected-publications" class="stack-lg"></div>
+      </section>
+
+      <footer id="footer" data-base="."></footer>
+    </main>
+  </div>
+
+  <script src="/scripts/include.js"></script>
+  <script src="/scripts/main.js"></script>
+  <script src="/data/projects.js"></script>
+  <script src="/data/publications.js"></script>
+  <script src="/scripts/render_detail.js"></script>
+  <script src="/scripts/render_projects.js"></script>
+  <script src="/scripts/render_publications.js"></script>
+  
+</body>
+
+</html>

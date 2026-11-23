@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="/styles/layout.css" />
   <link rel="stylesheet" href="/styles/components.css" />
   <link rel="stylesheet" href="/styles/pages.css" />
+  <link rel="stylesheet" href="/styles/home.css" />
 </head>
 
 <body>
@@ -20,27 +21,52 @@
     <header id="topbar" data-base="."></header>
 
     <main class="page-shell">
-      <section class="page-header">
-        <p class="eyebrow">Home</p>
-        <h1 class="page-title">Beomjun Chung</h1>
-        <p class="page-subtitle">
-          Embedded systems, robotics, and satellite engineering. Focused on low-level system development and control.
-        </p>
+      <!-- 상단: 사진(좌) + 이름·Bio·칩·Research Focus(우) -->
+      <div class="hero">
+        <img
+          class="hero__photo"
+          src="/assets/common/profile.jpg"
+          alt="Beomjun Chung"
+          decoding="async"
+          fetchpriority="high"
+        />
 
-        <div class="link-row compact">
-          <a class="chip" href="/pages/about.html">About</a>
-          <!-- <a class="chip" href="/pages/research.html">Research</a> -->
-          <a class="chip" href="/pages/projects.html">Projects</a>
-          <a class="chip" href="/pages/publications.html">Publications</a>
-          <a class="chip" href="/pages/contact.html">Contact</a>
+        <div class="hero__body">
+          <section class="page-header">
+            <p class="eyebrow">Home</p>
+            <h1 class="page-title">Beomjun Chung</h1>
+            <p class="page-subtitle">
+              I’m a Mechanical Engineering student at DGIST interested in understanding, modeling, and controlling dynamic systems. My interests span control theory, robotics, and aerospace systems, with a focus on connecting theoretical foundations to practical engineering applications.
+            </p>
+
+            <div class="link-row compact">
+              <a class="chip" href="/pages/about.html">About</a>
+              <!-- <a class="chip" href="/pages/research.html">Research</a> -->
+              <a class="chip" href="/pages/projects.html">Projects</a>
+              <a class="chip" href="/pages/publications.html">Publications</a>
+              <a class="chip" href="/pages/media.html">Media</a>
+              <a class="chip" href="/pages/contact.html">Contact</a>
+            </div>
+          </section>
+
         </div>
+      </div>
+
+      <section class="section-block">
+        <h2 class="section-title">Research Focus</h2>
+        <p>
+          My research interests lie in modeling, estimation, and control of dynamic systems. I am particularly interested in model-based control, state estimation, and robotics, with applications in autonomous systems and spacecraft engineering. I aim to bridge theoretical analysis and practical implementation through simulation and system integration.
+        </p>
       </section>
 
-      <section class="section-block note-block">
-        <h2 class="section-title">Research Focus</h2>
+      <section class="section-block note-block" id="activity">
+        <h2 class="section-title">Academic Activity</h2>
+        <!-- 임시 문구: 차트 구현 시 제거 -->
         <p>
           My work focuses on low-level system development, robotics simulation, and embedded communication architectures. I am particularly interested in control systems, system integration, and CubeSat engineering.
         </p>
+        <!-- Activity 차트/그래프가 렌더링될 영역 -->
+        <div id="activity-chart"></div>
       </section>
 
       <section class="section-block">
@@ -70,7 +96,7 @@
   <script src="/scripts/render_detail.js"></script>
   <script src="/scripts/render_projects.js"></script>
   <script src="/scripts/render_publications.js"></script>
-  
+
 </body>
 
 </html>
