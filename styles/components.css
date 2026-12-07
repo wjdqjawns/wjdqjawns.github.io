@@ -3,55 +3,57 @@
   position: sticky;
   top: 0;
   width: 100%;
-  background: #0b0b0c;
-  border-bottom: 1px solid #1e1e20;
+  min-height: var(--topbar-h);      /* reserve height before the component loads */
+  background: var(--topbar-bg);
+  border-bottom: 1px solid var(--topbar-line);
   z-index: 1000;
 }
 
 .topbar-inner {
-  width: min(1200px, calc(100% - 80px));
+  width: min(var(--maxw), calc(100% - 2 * var(--gutter)));
+  height: var(--topbar-h);
   margin: 0 auto;
-  height: 72px;
 
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 24px;
 }
 
-/* Brand */
+/* Brand: never wraps */
 .topbar-brand {
-  color: #ffffff;
+  flex: 0 0 auto;
+  color: var(--topbar-text-active);
   font-size: 1.35rem;
   font-weight: 700;
   letter-spacing: -0.02em;
+  white-space: nowrap;
 }
 
-/* Navigation */
+/* Navigation (expanded layout) */
 .topbar-nav {
+  flex: 0 0 auto;
   display: flex;
   align-items: center;
   gap: 28px;
+  white-space: nowrap;
 }
 
-.topbar-nav > a,
-.topbar-nav .dropbtn {
+.nav-link {
   display: inline-flex;
   align-items: center;
   height: 40px;
-  padding: 0;
-  color: rgba(255,255,255,0.75);
+  color: var(--topbar-text);
   font-size: 0.95rem;
-  text-decoration: none;
   line-height: 1;
 }
 
-.topbar-nav > a:hover,
-.topbar-nav > a.active,
-.topbar-nav .dropbtn:hover {
-  color: #ffffff;
+.nav-link:hover,
+.nav-link.active {
+  color: var(--topbar-text-active);
 }
 
-/* Dropdown */
+/* Dropdown (hover / keyboard focus) */
 .dropdown {
   position: relative;
   display: inline-flex;
@@ -65,29 +67,109 @@
   top: 100%;
   left: 0;
   min-width: 170px;
-  background: #111;
-  border: 1px solid #333;
-  border-radius: 8px;
   padding: 8px 0;
+  background: var(--menu-bg);
+  border: 1px solid var(--menu-line);
+  border-radius: var(--radius-sm);
   z-index: 1000;
 }
 
 .dropdown-content a {
   display: block;
   padding: 10px 14px;
-  color: rgba(255,255,255,0.9);
-  text-decoration: none;
+  color: var(--topbar-text);
   white-space: nowrap;
   font-size: 0.95rem;
 }
 
 .dropdown-content a:hover {
-  background: #222;
-  color: #ffffff;
+  background: var(--menu-hover);
+  color: var(--topbar-text-active);
 }
 
-.dropdown:hover .dropdown-content {
+.dropdown:hover .dropdown-content,
+.dropdown:focus-within .dropdown-content {
   display: block;
+}
+
+/* Toggle button (visible only when collapsed) */
+.topbar-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  padding: 0 9px;
+  background: transparent;
+  border: 1px solid var(--menu-line);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.topbar-toggle-bar {
+  display: block;
+  height: 2px;
+  background: var(--topbar-text-active);
+  border-radius: 1px;
+}
+
+/* Collapsed layout: set by scripts/render_header.js when the nav does not fit */
+#topbar.is-collapsed .topbar-toggle {
+  display: flex;
+}
+
+#topbar.is-collapsed .topbar-nav {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  padding: 8px var(--gutter) 16px;
+  background: var(--topbar-bg);
+  border-bottom: 1px solid var(--topbar-line);
+}
+
+#topbar.is-collapsed.is-open .topbar-nav {
+  display: flex;
+  max-height: calc(100vh - var(--topbar-h));   /* menu taller than the window scrolls itself */
+  overflow-y: auto;
+  overscroll-behavior: contain;                 /* wheel does not scroll the page behind it */
+}
+
+/* Collapsed menu: every row has the same height and never shrinks */
+#topbar.is-collapsed .topbar-nav > * {
+  flex: 0 0 auto;
+}
+
+#topbar.is-collapsed .nav-link,
+#topbar.is-collapsed .dropdown-content a {
+  display: flex;
+  align-items: center;
+  height: 44px;
+  padding: 0;
+}
+
+#topbar.is-collapsed .dropdown {
+  flex-direction: column;
+  align-items: stretch;
+  height: auto;
+}
+
+#topbar.is-collapsed .dropdown-content {
+  display: block;
+  position: static;
+  min-width: 0;
+  padding: 0 0 0 16px;
+  background: transparent;
+  border: 0;
+}
+
+#topbar.is-collapsed .dropdown-content a {
+  color: var(--topbar-text);
 }
 
 /* ===== CONTENT CARDS ===== */
@@ -188,4 +270,27 @@
   margin: 0 0 14px 0;
   text-transform: uppercase;
   letter-spacing: 0.04em;
+}
+
+/* ===== LIST / PHOTO ===== */
+.stack-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.photo {
+  margin: 0;
+}
+
+.photo-img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.photo-caption {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 0.9rem;
 }

@@ -1,11 +1,7 @@
-function createProjectCard(project)
+// Meta line under a project title: "Jan 2026 – Present · personal"
+function projectMeta(project)
 {
-  const metaHtml = [
-    escapeHtml(formatPeriod(project.period)),
-    escapeHtml(project.category),
-  ].filter(Boolean).join(" · ");
-
-  return createItemCard("projects", project, metaHtml);
+  return [formatPeriod(project.period), project.category];
 }
 
 function getProjectCategoryFromUrl()
@@ -14,7 +10,7 @@ function getProjectCategoryFromUrl()
   return params.get("category");
 }
 
-function createProjectScopeBlock(scopeTitle, items)
+async function createProjectScopeBlock(scopeTitle, items)
 {
   if (!items || items.length === 0) return null;
 
@@ -29,15 +25,13 @@ function createProjectScopeBlock(scopeTitle, items)
   const list = document.createElement("div");
   list.className = "stack-list";
 
-  items.forEach(project => {
-    list.appendChild(createProjectCard(project));
-  });
+  await appendCards(list, "projects", items, projectMeta);
 
   wrapper.appendChild(list);
   return wrapper;
 }
 
-function renderProjectPage()
+async function renderProjectPage()
 {
   const container = document.getElementById("projects-container");
   if (!container) return;
@@ -56,35 +50,18 @@ function renderProjectPage()
     if (titleEl) titleEl.textContent = `${label} Projects`;
     if (descEl) descEl.textContent = `${label} projects with dedicated detail pages.`;
 
-    projects
-      .filter(prj => prj.category === category)
-      .forEach(prj => container.appendChild(createProjectCard(prj)));
+    await appendCards(container, "projects", projects.filter(prj => prj.category === category), projectMeta);
     return;
   }
 
   if (titleEl) titleEl.textContent = "Projects";
   if (descEl) descEl.textContent = "Personal and team projects with dedicated detail pages.";
 
-  const personalBlock = createProjectScopeBlock("Personal", projects.filter(prj => prj.category === "personal"));
-  const teamBlock = createProjectScopeBlock("Team", projects.filter(prj => prj.category === "team"));
+  const personalBlock = await createProjectScopeBlock("Personal", projects.filter(prj => prj.category === "personal"));
+  const teamBlock = await createProjectScopeBlock("Team", projects.filter(prj => prj.category === "team"));
 
   if (personalBlock) container.appendChild(personalBlock);
   if (teamBlock) container.appendChild(teamBlock);
 }
 
-function renderSelectedProjects()
-{
-  const selectedContainer = document.getElementById("selected-projects");
-  if (!selectedContainer) return;
-
-  selectedContainer.innerHTML = "";
-
-  sortByDateDesc(getVisibleItems("projects"))
-    .filter(prj => prj.selected)
-    .forEach(prj => selectedContainer.appendChild(createProjectCard(prj)));
-}
-
-document.addEventListener("DOMContentLoaded", () => {
-  renderProjectPage();
-  renderSelectedProjects();
-});
+document.addEventListener("DOMContentLoaded", renderProjectPage);

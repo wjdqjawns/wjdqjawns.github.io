@@ -1,13 +1,35 @@
-function createPublicationCard(publication)
+// Authors as DOM nodes: my name bold, "*" for the corresponding author
+function peopleNode(people)
 {
-  const metaHtml = [
-    formatPeople(publication.authors),
-    escapeHtml(publication.venue?.short),
-    escapeHtml(formatMonth(publication.date)),
-    publication.status && publication.status !== "published" ? escapeHtml(publication.status) : "",
-  ].filter(Boolean).join(" · ");
+  const span = document.createElement("span");
 
-  return createItemCard("publications", publication, metaHtml);
+  (people || []).forEach((person, index) => {
+    if (index > 0) span.append(", ");
+    const name = person.name + (person.corresponding ? "*" : "");
+
+    if (person.me)
+    {
+      const strong = document.createElement("strong");
+      strong.textContent = name;
+      span.appendChild(strong);
+    }
+    else
+    {
+      span.append(name);
+    }
+  });
+
+  return span;
+}
+
+// Meta line under a publication title: "Authors · Venue · Feb 2025"
+function publicationMeta(publication)
+{
+  return [
+    peopleNode(publication.authors),
+    publication.venue?.name,
+    formatMonth(publication.date),
+  ];
 }
 
 function getPublicationCategoryFromUrl()
@@ -16,7 +38,7 @@ function getPublicationCategoryFromUrl()
   return params.get("category");
 }
 
-function createPublicationTypeGroup(title, items)
+async function createPublicationTypeGroup(title, items)
 {
   if (!items || items.length === 0) return null;
 
@@ -31,26 +53,24 @@ function createPublicationTypeGroup(title, items)
   const list = document.createElement("div");
   list.className = "stack-list";
 
-  items.forEach(publication => {
-    list.appendChild(createPublicationCard(publication));
-  });
+  await appendCards(list, "publications", items, publicationMeta);
 
   section.appendChild(list);
   return section;
 }
 
-function renderPublicationTypeGroups(container, items)
+async function renderPublicationTypeGroups(container, items)
 {
   if (!container) return;
 
-  const conferenceGroup = createPublicationTypeGroup("Conference", items.filter(item => item.type === "conference"));
-  const journalGroup = createPublicationTypeGroup("Journal", items.filter(item => item.type === "journal"));
+  const conferenceGroup = await createPublicationTypeGroup("Conference", items.filter(item => item.type === "conference"));
+  const journalGroup = await createPublicationTypeGroup("Journal", items.filter(item => item.type === "journal"));
 
   if (conferenceGroup) container.appendChild(conferenceGroup);
   if (journalGroup) container.appendChild(journalGroup);
 }
 
-function createPublicationScopeBlock(scopeTitle, items)
+async function createPublicationScopeBlock(scopeTitle, items)
 {
   if (!items || items.length === 0) return null;
 
@@ -62,11 +82,11 @@ function createPublicationScopeBlock(scopeTitle, items)
   heading.textContent = scopeTitle;
   wrapper.appendChild(heading);
 
-  renderPublicationTypeGroups(wrapper, items);
+  await renderPublicationTypeGroups(wrapper, items);
   return wrapper;
 }
 
-function renderPublicationPage()
+async function renderPublicationPage()
 {
   const container = document.getElementById("publications-container");
   if (!container) return;
@@ -85,33 +105,18 @@ function renderPublicationPage()
     if (titleEl) titleEl.textContent = `${label} Publications`;
     if (descEl) descEl.textContent = `${label} publications grouped by conference and journal.`;
 
-    renderPublicationTypeGroups(container, publications.filter(pub => pub.category === category));
+    await renderPublicationTypeGroups(container, publications.filter(pub => pub.category === category));
     return;
   }
 
   if (titleEl) titleEl.textContent = "Publications";
   if (descEl) descEl.textContent = "Domestic and international publications grouped by conference and journal.";
 
-  const internationalBlock = createPublicationScopeBlock("International", publications.filter(pub => pub.category === "international"));
-  const domesticBlock = createPublicationScopeBlock("Domestic", publications.filter(pub => pub.category === "domestic"));
+  const internationalBlock = await createPublicationScopeBlock("International", publications.filter(pub => pub.category === "international"));
+  const domesticBlock = await createPublicationScopeBlock("Domestic", publications.filter(pub => pub.category === "domestic"));
 
   if (internationalBlock) container.appendChild(internationalBlock);
   if (domesticBlock) container.appendChild(domesticBlock);
 }
 
-function renderSelectedPublications()
-{
-  const selectedContainer = document.getElementById("selected-publications");
-  if (!selectedContainer) return;
-
-  selectedContainer.innerHTML = "";
-
-  sortByDateDesc(getVisibleItems("publications"))
-    .filter(pub => pub.selected)
-    .forEach(pub => selectedContainer.appendChild(createPublicationCard(pub)));
-}
-
-document.addEventListener("DOMContentLoaded", () => {
-  renderPublicationPage();
-  renderSelectedPublications();
-});
+document.addEventListener("DOMContentLoaded", renderPublicationPage);

@@ -8,8 +8,20 @@
   --sidebar: #0d0d0e;
   --sidebar-text: #f3f3f1;
   --sidebar-muted: #9f9f99;
-  --maxw: 980px;
+  --maxw: 1100px;                       /* content width (header + page) */
+  --gutter: clamp(16px, 4vw, 40px);     /* left/right page margin */
   --radius: 14px;
+  --radius-sm: 8px;
+
+  /* header */
+  --topbar-h: 72px;
+  --topbar-bg: #0b0b0c;
+  --topbar-line: #1e1e20;
+  --topbar-text: rgba(255, 255, 255, 0.75);
+  --topbar-text-active: #ffffff;
+  --menu-bg: #111111;
+  --menu-line: #333333;
+  --menu-hover: #222222;
 }
 
 * { box-sizing: border-box; }

@@ -1,3 +1,14 @@
+<!--
+  File: components/footer.html
+  Author: cbj
+  Update: 2026-12-07
+
+  Description:
+    Footer component — structure only.
+  Data is filled by scripts/render_footer.js from DB.config (data-slot attributes).
+  Look and feel is defined in styles/components.css (.footer-inner).
+-->
+
 <div class="footer-inner">
-  <p>© 2026 Beomjun Chung</p>
+  <p>&copy; <span data-slot="year"></span> <span data-slot="name"></span></p>
 </div>

@@ -15,52 +15,28 @@
 
 <body>
   <div class="site-shell">
-    <header id="topbar" data-base=".."></header>
+    <header id="topbar"></header>
 
     <main class="page-shell">
       <header class="page-header">
         <p class="eyebrow">Contact</p>
-        <h1>Contact</h1>
+        <h1 class="page-title">Contact</h1>
         <p class="lede">Contact information and external profiles.</p>
       </header>
 
-      <section class="section contact-list">
-        <div class="contact-item">
-          <span class="contact-label">Email</span>
-          <a href="mailto:wjdqjawns22@gmail.com">wjdqjawns22@gmail.com</a>
-        </div>
+      <div id="contact-container"></div>
 
-        <div class="contact-item">
-          <span class="contact-label">Website</span>
-          <a href="https://wjdqjawns.github.io/">wjdqjawns.github.io</a>
-        </div>
-
-        <div class="contact-item">
-          <span class="contact-label">GitHub</span>
-          <a href="https://github.com/wjdqjawns">github.com/wjdqjawns</a>
-        </div>
-
-        <div class="contact-item">
-          <span class="contact-label">Google Scholar</span>
-          <a href="https://scholar.google.com/citations?user=d7E8FHcAAAAJ&hl=en">Profile</a>
-        </div>
-
-        <div class="contact-item">
-          <span class="contact-label">LinkedIn</span>
-          <a href="#">linkedin.com/in/wjdqjawns</a>
-        </div>
-
-        <div class="contact-item">
-          <span class="contact-label">CV</span>
-          <a href="/assets/resume/resume.pdf">Download PDF</a>
-        </div>
-      </section>
-
-      <footer id="footer" data-base=".."></footer>
+      <footer id="footer"></footer>
     </main>
   </div>
 
-  <script src="/scripts/include.js"></script>
-  <script src="/scripts/main.js"></script>
+  <script src="/data/db.js"></script>
+  <script src="/data/config.js"></script>
+  <script src="/data/profile.js"></script>
+  <script src="/scripts/component.js"></script>
+  <script src="/scripts/render_header.js"></script>
+  <script src="/scripts/render_footer.js"></script>
+  <script src="/scripts/render_block.js"></script>
+  <script src="/scripts/render_contact.js"></script>
 </body>
 </html>

@@ -1,0 +1,38 @@
+<!--
+  File: components/header.html
+  Author: cbj
+  Update: 2026-12-07
+
+  Description:
+    Header component — structure only.
+    Data is filled by scripts/render_header.js from DB.config (data-slot attributes).
+    Look and feel is defined in styles/components.css.
+-->
+    
+<div class="topbar-inner">
+  <a class="topbar-brand" data-slot="brand" href="/pages/home.html"></a>
+
+  <button class="topbar-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="topbar-nav">
+    <span class="topbar-toggle-bar"></span>
+    <span class="topbar-toggle-bar"></span>
+    <span class="topbar-toggle-bar"></span>
+  </button>
+
+  <nav class="topbar-nav" id="topbar-nav" aria-label="Main" data-slot="nav"></nav>
+</div>
+
+<!-- Item templates cloned by render_header.js -->
+<template data-item="link">
+  <a class="nav-link" data-slot="label"></a>
+</template>
+
+<template data-item="group">
+  <div class="dropdown">
+    <a class="nav-link dropbtn" data-slot="label"></a>
+    <div class="dropdown-content" data-slot="children"></div>
+  </div>
+</template>
+
+<template data-item="child">
+  <a data-slot="label"></a>
+</template>

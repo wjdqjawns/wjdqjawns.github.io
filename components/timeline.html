@@ -1,0 +1,21 @@
+<template data-item="year">
+  <li class="tl-row" tabindex="0">
+    <span class="tl-year" data-slot="year"></span>
+    <div class="tl-body">
+      <p class="tl-headline" data-slot="headline"></p>
+      <div class="tl-detail">
+        <div class="tl-detail-inner">
+          <ul class="tl-events" data-slot="events"></ul>
+          <p class="tl-question" data-part="question">
+            <span class="tl-question-label">Question</span>
+            <span data-slot="question"></span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </li>
+</template>
+
+<template data-item="event">
+  <li></li>
+</template>

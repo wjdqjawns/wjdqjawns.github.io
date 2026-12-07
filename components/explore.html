@@ -1,0 +1,21 @@
+<template data-item="explore">
+  <div class="explore">
+    <div class="explore-core">
+      <h3 data-slot="center"></h3>
+      <p data-part="tagline" data-slot="tagline"></p>
+    </div>
+
+    <p class="explore-label">Methods</p>
+    <div class="explore-row" data-slot="methods"></div>
+
+    <p class="explore-label">Application fields</p>
+    <div class="explore-row" data-slot="fields"></div>
+  </div>
+</template>
+
+<template data-item="node">
+  <div class="explore-node" tabindex="0">
+    <strong class="explore-name" data-slot="name"></strong>
+    <span class="explore-detail" data-part="detail" data-slot="detail"></span>
+  </div>
+</template>

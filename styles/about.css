@@ -1,0 +1,180 @@
+/* ===== ABOUT: My Journey (vertical timeline) ===== */
+.tl {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.tl {
+  --tl-year-w: 5.5rem;
+  --tl-gap: 1.5rem;
+  --tl-x: calc(var(--tl-year-w) + var(--tl-gap) / 2);   /* center line between year and text */
+}
+
+.tl-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--tl-year-w) minmax(0, 1fr);
+  column-gap: var(--tl-gap);
+  padding: 14px 0;
+  outline: none;
+  cursor: default;
+}
+
+/* vertical line + dot */
+.tl-row::before {
+  content: "";
+  position: absolute;
+  left: var(--tl-x);
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--line);
+}
+
+.tl-row::after {
+  content: "";
+  position: absolute;
+  left: var(--tl-x);
+  top: 24px;
+  width: 9px;
+  height: 9px;
+  margin-left: -4px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 1px solid var(--muted);
+  transition: background 0.2s, transform 0.2s;
+}
+
+.tl-row.is-active::after {
+  background: var(--text);
+  transform: scale(1.4);
+}
+
+.tl-year {
+  justify-self: end;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--muted);
+  transform-origin: right center;
+  transition: transform 0.25s ease, color 0.25s ease;
+}
+
+.tl-row.is-active .tl-year {
+  color: var(--text);
+  transform: scale(1.45);
+}
+
+.tl-headline {
+  margin: 0;
+  font-weight: 600;
+}
+
+/* details open with a height animation (no JS measuring) */
+.tl-detail {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.28s ease;
+}
+
+.tl-detail-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.tl-row.is-active .tl-detail {
+  grid-template-rows: 1fr;
+}
+
+.tl-events {
+  margin: 8px 0 0;
+  padding-left: 1.1rem;
+  color: var(--muted);
+}
+
+.tl-question {
+  margin: 10px 0 0;
+  font-style: italic;
+}
+
+.tl-question-label {
+  margin-right: 6px;
+  font-style: normal;
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ===== ABOUT: What I Explore ===== */
+.explore {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.explore-core {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.explore-core h3 {
+  margin: 0 0 4px;
+}
+
+.explore-core p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.explore-label {
+  margin: 18px 0 10px;
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.explore-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+
+.explore-node {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface-soft);
+  outline: none;
+  transition: opacity 0.2s, border-color 0.2s, background 0.2s;
+}
+
+.explore-detail {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.explore-node.is-active,
+.explore-node.is-linked,
+.explore-node:focus-visible {
+  border-color: var(--text);
+  background: var(--surface);
+}
+
+.explore-node.is-dim {
+  opacity: 0.45;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tl-year,
+  .tl-detail,
+  .tl-row::after,
+  .explore-node {
+    transition: none;
+  }
+}

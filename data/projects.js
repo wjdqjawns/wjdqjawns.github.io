@@ -1,59 +1,52 @@
-// @ts-check
-/// <reference path="./types.d.ts" />
-window.DB = window.DB || {};
+/** 
+File Name: ./data/projects.js
+Author: Beomjun Chung
+Updated: 2026-12-06
 
-// id = pages_detail/projects/{category}/{id}.html = assets/projects/{category}/{id}/
-// Field reference: data/types.d.ts  |  Check: node tools/check.js
+Description:
+  This file contains the data for the projects section of the portfolio website.
+  Each project is represented as an object with the following properties:
+
+  """
+      id: string; // YYYY-category-name (e.g., "2026-personal-thermoviz")
+      category: "personal" | "team";
+
+      selected: boolean; // shown on the home page (default false)
+      visible: boolean; // shown in lists (default true) — NOT private, the data file is public
+
+      title: string;
+      members: Person[];                              // { name: "Beomjun Chung", me: true } | { name: "Coperator", corresponding: true }
+      organization?: string | null;                   // null = no organization
+      period: { start: string; end: string | null };  // YYYYMM, end null = ongoing
+      related?: Related;
+
+      keywords: string[]; // ["key01", "key02"],
+      summary: string; // "One-line summary of the project.",
+
+      thumbnail: string;      // relative path to the thumbnail image
+      figures: Figure[]; // [{ key: "fig-key", src: "fig/fig1.png", caption: "Figure 01. Concept or architecture figure." }, ...]
+      video?: Video[];   // { type: "youtube" | "file" , src: "https://www.youtube.com/watch?v=bEWrhnyPSZs" }
+      assets?: Assets;   // report | paper | arxiv | poster | slides | website | code | code
+  """
+*/
 
 /** @type {Project[]} */
 DB.projects = [
-  { // template — copy this block for a new project
-    id: "project-multi-format",
-    category: "personal",
-    visible: false,
-
-    title: "Format Project",
-    members: [{ name: "Beomjun Chung", me: true }],
-    organization: "Organization",
-    role: "Role",
-    period: { start: "2026-01", end: "2026-12" },
-
-    keywords: ["key01", "key02"],
-    summary: "One-line summary of the project.",
-
-    thumbnail: "/assets/projects/personal/format-project/fig/fig1.png",
-    figures: [
-      { key: "arch",   src: "/assets/projects/personal/format-project/fig/fig1.png", caption: "Figure 01. Concept or architecture figure." },
-      { key: "impl",   src: "/assets/projects/personal/format-project/fig/fig2.png", caption: "Figure 02. Main implementation or result figure." },
-      { key: "result", src: "/assets/projects/personal/format-project/fig/fig3.png", caption: "Figure 03. Experimental result." },
-    ],
-
-    links: {
-      paper:  "/assets/projects/personal/format-project/documents/20260317_project_paper.pdf",
-      poster: "/assets/projects/personal/format-project/documents/20260317_project_poster.pdf",
-      slides: "/assets/projects/personal/format-project/documents/20260317_project_presentation.pdf",
-      code:   "https://github.com/wjdqjawns/f1tenth_rl_personal_2026",
-    },
-    demo: { type: "youtube", src: "https://www.youtube.com/watch?v=bEWrhnyPSZs" },
-
-    citation: `@misc{chung2026formatproject,
-  author       = {Beomjun Chung},
-  title        = {Format Project},
-  year         = {2026},
-  howpublished = {Personal portfolio project}
-}`,
-  },
-
-  { // thermoviz
+  // 2022
+  { // 2026-thermoviz
     id: "2026-thermoviz",
     category: "personal",
+
     selected: true,
+    visible: true,
 
     title: "ThermoViz",
     members: [{ name: "Beomjun Chung", me: true }],
+    organization: null,
     period: { start: "2026-01", end: null },
+    // related: { publications: [] },
 
-    keywords: ["STM32", "FreeRTOS", "USB CDC", "CAN"],
+    keywords: ["Thermal Analysis", "Siemens NX", "CAE", ""],
     summary: "Structured relay architecture for USB, UART, and CAN with task-based routing and packet parsing.",
 
     thumbnail: "fig/fig1.png",
@@ -62,81 +55,605 @@ DB.projects = [
       { key: "impl",   src: "fig/fig2.png", caption: "Figure 02. Main implementation or result figure." },
       { key: "result", src: "fig/fig3.png", caption: "Figure 03. Experimental result." },
     ],
-
-    links: {
+    video: [
+      { type: "youtube", src: "" }
+    ],
+    assets: {
       paper:  "documents/20260317_project_paper.pdf",
-      poster: "documents/20260317_project_poster.pdf",
-      slides: "documents/20260317_project_presentation.pdf",
+      code: "",
     },
   },
 
-  { // spacedyn
-    id: "2026-spacedyn",
-    category: "personal",
+  { // 2026-spacedyn
+    id: "2022-gbsat",
+    category: "team",
+
     selected: true,
+    visible: true,
+
+    title: "ThermoViz",
+    members: [{ name: "Beomjun Chung", me: true }],
+    organization: null,
+    period: { start: "2022-01", end: null },
+    // related: { publications: [] },
+
+    keywords: ["Thermal Analysis", "Siemens NX", "CAE", ""],
+    summary: "Structured relay architecture for USB, UART, and CAN with task-based routing and packet parsing.",
+
+    thumbnail: "fig/fig1.png",
+    figures: [
+      { key: "arch",   src: "fig/fig1.png", caption: "Figure 01. Concept or architecture figure." },
+      { key: "impl",   src: "fig/fig2.png", caption: "Figure 02. Main implementation or result figure." },
+      { key: "result", src: "fig/fig3.png", caption: "Figure 03. Experimental result." },
+    ],
+    video: [
+      { type: "youtube", src: "" }
+    ],
+    assets: {
+      paper:  "documents/20260317_project_paper.pdf",
+      code: "",
+    },
+  },
+
+  { // 2026-spacedyn
+    id: "2026-thermoviz",
+    category: "personal",
+
+    selected: true,
+    visible: true,
+
+    title: "ThermoViz",
+    members: [{ name: "Beomjun Chung", me: true }],
+    organization: null,
+    period: { start: "2026-01", end: null },
+    // related: { publications: [] },
+
+    keywords: ["Thermal Analysis", "Siemens NX", "CAE", ""],
+    summary: "Structured relay architecture for USB, UART, and CAN with task-based routing and packet parsing.",
+
+    thumbnail: "fig/fig1.png",
+    figures: [
+      { key: "arch",   src: "fig/fig1.png", caption: "Figure 01. Concept or architecture figure." },
+      { key: "impl",   src: "fig/fig2.png", caption: "Figure 02. Main implementation or result figure." },
+      { key: "result", src: "fig/fig3.png", caption: "Figure 03. Experimental result." },
+    ],
+    video: [
+      { type: "youtube", src: "" }
+    ],
+    assets: {
+      paper:  "documents/20260317_project_paper.pdf",
+      code: "",
+    },
+  },
+
+  { // 2026-spacedyn
+    id: "2026-team-spacedyn",
+    category: "team",
+
+    selected: true,
+    visible: true,
 
     title: "SpaceDyn",
     members: [{ name: "Beomjun Chung", me: true }],
-    period: { start: "2026-01", end: null },
+    organization: null,
+    period: { start: "2026-02", end: "2026-10" },
+    // related: { publications: [] },
 
-    keywords: [],
-    summary: "",
-  },
+    keywords: ["Thermal Analysis", "Siemens NX", "CAE", ""],
+    summary: "Structured relay architecture for USB, UART, and CAN with task-based routing and packet parsing.",
 
-  { // residual rl — content TBD
-    id: "2026-residualrl",
-    category: "personal",
-    visible: false,
-
-    title: "Residual RL",
-    members: [{ name: "Beomjun Chung", me: true }],
-    period: { start: "2026-01", end: null },
-
-    keywords: [],
-    summary: "",
-  },
-
-  { // matlab thermal — content TBD
-    id: "2024-matlabthermal",
-    category: "personal",
-    visible: false,
-
-    title: "MATLAB Thermal",
-    members: [{ name: "Beomjun Chung", me: true }],
-    period: { start: "2024-01", end: "2024-12" },
-
-    keywords: [],
-    summary: "",
-  },
-
-  { // medguard
-    id: "2026-medguard",
-    category: "team",
-
-    title: "MedGuard",
-    members: [
-      { name: "Hyebin Kim" },
-      { name: "Huidam Woo" },
-      { name: "Beomjun Chung", me: true },
+    thumbnail: "fig/fig1.png",
+    figures: [
+      { key: "arch",   src: "fig/fig1.png", caption: "Figure 01. Concept or architecture figure." },
+      { key: "impl",   src: "fig/fig2.png", caption: "Figure 02. Main implementation or result figure." },
+      { key: "result", src: "fig/fig3.png", caption: "Figure 03. Experimental result." },
     ],
-    period: { start: "2025-09", end: "2026-02" },
-
-    keywords: ["Medication Management", "OCR", "DDI", "YOLOv11", "On-device AI"],
-    summary: "End-to-end medication management system integrating prescription OCR, DUR-based drug-drug interaction analysis, and YOLOv11-based pill counting.",
-
-    related: { publications: ["2026-dj-kitpa-medguard"] },
+    video: [
+      { type: "youtube", src: "" }
+    ],
+    assets: {
+      paper:  "documents/20260317_project_paper.pdf",
+      code: "",
+    },
   },
 
-  { // assistance — content TBD
-    id: "2025-assistance",
-    category: "team",
-    visible: false,
+  // 2023
+  { // 2026-thermoviz
+    id: "2026-thermoviz",
+    category: "personal",
 
-    title: "Assistance",
+    selected: true,
+    visible: true,
+
+    title: "ThermoViz",
     members: [{ name: "Beomjun Chung", me: true }],
-    period: { start: "2025-01", end: "2025-12" },
+    organization: null,
+    period: { start: "2026-01", end: null },
+    // related: { publications: [] },
 
-    keywords: [],
-    summary: "",
+    keywords: ["Thermal Analysis", "Siemens NX", "CAE", ""],
+    summary: "Structured relay architecture for USB, UART, and CAN with task-based routing and packet parsing.",
+
+    thumbnail: "fig/fig1.png",
+    figures: [
+      { key: "arch",   src: "fig/fig1.png", caption: "Figure 01. Concept or architecture figure." },
+      { key: "impl",   src: "fig/fig2.png", caption: "Figure 02. Main implementation or result figure." },
+      { key: "result", src: "fig/fig3.png", caption: "Figure 03. Experimental result." },
+    ],
+    video: [
+      { type: "youtube", src: "" }
+    ],
+    assets: {
+      paper:  "documents/20260317_project_paper.pdf",
+      code: "",
+    },
+  },
+
+  { // 2026-spacedyn
+    id: "2026-thermoviz",
+    category: "personal",
+
+    selected: true,
+    visible: true,
+
+    title: "ThermoViz",
+    members: [{ name: "Beomjun Chung", me: true }],
+    organization: null,
+    period: { start: "2026-01", end: null },
+    // related: { publications: [] },
+
+    keywords: ["Thermal Analysis", "Siemens NX", "CAE", ""],
+    summary: "Structured relay architecture for USB, UART, and CAN with task-based routing and packet parsing.",
+
+    thumbnail: "fig/fig1.png",
+    figures: [
+      { key: "arch",   src: "fig/fig1.png", caption: "Figure 01. Concept or architecture figure." },
+      { key: "impl",   src: "fig/fig2.png", caption: "Figure 02. Main implementation or result figure." },
+      { key: "result", src: "fig/fig3.png", caption: "Figure 03. Experimental result." },
+    ],
+    video: [
+      { type: "youtube", src: "" }
+    ],
+    assets: {
+      paper:  "documents/20260317_project_paper.pdf",
+      code: "",
+    },
+  },
+
+  { // 2026-spacedyn
+    id: "2026-thermoviz",
+    category: "personal",
+
+    selected: true,
+    visible: true,
+
+    title: "ThermoViz",
+    members: [{ name: "Beomjun Chung", me: true }],
+    organization: null,
+    period: { start: "2026-01", end: null },
+    // related: { publications: [] },
+
+    keywords: ["Thermal Analysis", "Siemens NX", "CAE", ""],
+    summary: "Structured relay architecture for USB, UART, and CAN with task-based routing and packet parsing.",
+
+    thumbnail: "fig/fig1.png",
+    figures: [
+      { key: "arch",   src: "fig/fig1.png", caption: "Figure 01. Concept or architecture figure." },
+      { key: "impl",   src: "fig/fig2.png", caption: "Figure 02. Main implementation or result figure." },
+      { key: "result", src: "fig/fig3.png", caption: "Figure 03. Experimental result." },
+    ],
+    video: [
+      { type: "youtube", src: "" }
+    ],
+    assets: {
+      paper:  "documents/20260317_project_paper.pdf",
+      code: "",
+    },
+  },
+
+  { // 2026-spacedyn
+    id: "2026-thermoviz",
+    category: "personal",
+
+    selected: true,
+    visible: true,
+
+    title: "ThermoViz",
+    members: [{ name: "Beomjun Chung", me: true }],
+    organization: null,
+    period: { start: "2026-01", end: null },
+    // related: { publications: [] },
+
+    keywords: ["Thermal Analysis", "Siemens NX", "CAE", ""],
+    summary: "Structured relay architecture for USB, UART, and CAN with task-based routing and packet parsing.",
+
+    thumbnail: "fig/fig1.png",
+    figures: [
+      { key: "arch",   src: "fig/fig1.png", caption: "Figure 01. Concept or architecture figure." },
+      { key: "impl",   src: "fig/fig2.png", caption: "Figure 02. Main implementation or result figure." },
+      { key: "result", src: "fig/fig3.png", caption: "Figure 03. Experimental result." },
+    ],
+    video: [
+      { type: "youtube", src: "" }
+    ],
+    assets: {
+      paper:  "documents/20260317_project_paper.pdf",
+      code: "",
+    },
+  },
+
+  // 2024
+  { // 2026-thermoviz
+    id: "2026-thermoviz",
+    category: "personal",
+
+    selected: true,
+    visible: true,
+
+    title: "ThermoViz",
+    members: [{ name: "Beomjun Chung", me: true }],
+    organization: null,
+    period: { start: "2026-01", end: null },
+    // related: { publications: [] },
+
+    keywords: ["Thermal Analysis", "Siemens NX", "CAE", ""],
+    summary: "Structured relay architecture for USB, UART, and CAN with task-based routing and packet parsing.",
+
+    thumbnail: "fig/fig1.png",
+    figures: [
+      { key: "arch",   src: "fig/fig1.png", caption: "Figure 01. Concept or architecture figure." },
+      { key: "impl",   src: "fig/fig2.png", caption: "Figure 02. Main implementation or result figure." },
+      { key: "result", src: "fig/fig3.png", caption: "Figure 03. Experimental result." },
+    ],
+    video: [
+      { type: "youtube", src: "" }
+    ],
+    assets: {
+      paper:  "documents/20260317_project_paper.pdf",
+      code: "",
+    },
+  },
+
+  { // 2026-spacedyn
+    id: "2026-thermoviz",
+    category: "personal",
+
+    selected: true,
+    visible: true,
+
+    title: "ThermoViz",
+    members: [{ name: "Beomjun Chung", me: true }],
+    organization: null,
+    period: { start: "2026-01", end: null },
+    // related: { publications: [] },
+
+    keywords: ["Thermal Analysis", "Siemens NX", "CAE", ""],
+    summary: "Structured relay architecture for USB, UART, and CAN with task-based routing and packet parsing.",
+
+    thumbnail: "fig/fig1.png",
+    figures: [
+      { key: "arch",   src: "fig/fig1.png", caption: "Figure 01. Concept or architecture figure." },
+      { key: "impl",   src: "fig/fig2.png", caption: "Figure 02. Main implementation or result figure." },
+      { key: "result", src: "fig/fig3.png", caption: "Figure 03. Experimental result." },
+    ],
+    video: [
+      { type: "youtube", src: "" }
+    ],
+    assets: {
+      paper:  "documents/20260317_project_paper.pdf",
+      code: "",
+    },
+  },
+
+  { // 2026-spacedyn
+    id: "2026-thermoviz",
+    category: "personal",
+
+    selected: true,
+    visible: true,
+
+    title: "ThermoViz",
+    members: [{ name: "Beomjun Chung", me: true }],
+    organization: null,
+    period: { start: "2026-01", end: null },
+    // related: { publications: [] },
+
+    keywords: ["Thermal Analysis", "Siemens NX", "CAE", ""],
+    summary: "Structured relay architecture for USB, UART, and CAN with task-based routing and packet parsing.",
+
+    thumbnail: "fig/fig1.png",
+    figures: [
+      { key: "arch",   src: "fig/fig1.png", caption: "Figure 01. Concept or architecture figure." },
+      { key: "impl",   src: "fig/fig2.png", caption: "Figure 02. Main implementation or result figure." },
+      { key: "result", src: "fig/fig3.png", caption: "Figure 03. Experimental result." },
+    ],
+    video: [
+      { type: "youtube", src: "" }
+    ],
+    assets: {
+      paper:  "documents/20260317_project_paper.pdf",
+      code: "",
+    },
+  },
+
+  { // 2026-spacedyn
+    id: "2026-thermoviz",
+    category: "personal",
+
+    selected: true,
+    visible: true,
+
+    title: "ThermoViz",
+    members: [{ name: "Beomjun Chung", me: true }],
+    organization: null,
+    period: { start: "2026-01", end: null },
+    // related: { publications: [] },
+
+    keywords: ["Thermal Analysis", "Siemens NX", "CAE", ""],
+    summary: "Structured relay architecture for USB, UART, and CAN with task-based routing and packet parsing.",
+
+    thumbnail: "fig/fig1.png",
+    figures: [
+      { key: "arch",   src: "fig/fig1.png", caption: "Figure 01. Concept or architecture figure." },
+      { key: "impl",   src: "fig/fig2.png", caption: "Figure 02. Main implementation or result figure." },
+      { key: "result", src: "fig/fig3.png", caption: "Figure 03. Experimental result." },
+    ],
+    video: [
+      { type: "youtube", src: "" }
+    ],
+    assets: {
+      paper:  "documents/20260317_project_paper.pdf",
+      code: "",
+    },
+  },
+
+  // 2025
+  { // 2026-thermoviz
+    id: "2026-thermoviz",
+    category: "personal",
+
+    selected: true,
+    visible: true,
+
+    title: "ThermoViz",
+    members: [{ name: "Beomjun Chung", me: true }],
+    organization: null,
+    period: { start: "2026-01", end: null },
+    // related: { publications: [] },
+
+    keywords: ["Thermal Analysis", "Siemens NX", "CAE", ""],
+    summary: "Structured relay architecture for USB, UART, and CAN with task-based routing and packet parsing.",
+
+    thumbnail: "fig/fig1.png",
+    figures: [
+      { key: "arch",   src: "fig/fig1.png", caption: "Figure 01. Concept or architecture figure." },
+      { key: "impl",   src: "fig/fig2.png", caption: "Figure 02. Main implementation or result figure." },
+      { key: "result", src: "fig/fig3.png", caption: "Figure 03. Experimental result." },
+    ],
+    video: [
+      { type: "youtube", src: "" }
+    ],
+    assets: {
+      paper:  "documents/20260317_project_paper.pdf",
+      code: "",
+    },
+  },
+
+  { // 2026-spacedyn
+    id: "2026-thermoviz",
+    category: "personal",
+
+    selected: true,
+    visible: true,
+
+    title: "ThermoViz",
+    members: [{ name: "Beomjun Chung", me: true }],
+    organization: null,
+    period: { start: "2026-01", end: null },
+    // related: { publications: [] },
+
+    keywords: ["Thermal Analysis", "Siemens NX", "CAE", ""],
+    summary: "Structured relay architecture for USB, UART, and CAN with task-based routing and packet parsing.",
+
+    thumbnail: "fig/fig1.png",
+    figures: [
+      { key: "arch",   src: "fig/fig1.png", caption: "Figure 01. Concept or architecture figure." },
+      { key: "impl",   src: "fig/fig2.png", caption: "Figure 02. Main implementation or result figure." },
+      { key: "result", src: "fig/fig3.png", caption: "Figure 03. Experimental result." },
+    ],
+    video: [
+      { type: "youtube", src: "" }
+    ],
+    assets: {
+      paper:  "documents/20260317_project_paper.pdf",
+      code: "",
+    },
+  },
+
+  { // 2026-spacedyn
+    id: "2026-thermoviz",
+    category: "personal",
+
+    selected: true,
+    visible: true,
+
+    title: "ThermoViz",
+    members: [{ name: "Beomjun Chung", me: true }],
+    organization: null,
+    period: { start: "2026-01", end: null },
+    // related: { publications: [] },
+
+    keywords: ["Thermal Analysis", "Siemens NX", "CAE", ""],
+    summary: "Structured relay architecture for USB, UART, and CAN with task-based routing and packet parsing.",
+
+    thumbnail: "fig/fig1.png",
+    figures: [
+      { key: "arch",   src: "fig/fig1.png", caption: "Figure 01. Concept or architecture figure." },
+      { key: "impl",   src: "fig/fig2.png", caption: "Figure 02. Main implementation or result figure." },
+      { key: "result", src: "fig/fig3.png", caption: "Figure 03. Experimental result." },
+    ],
+    video: [
+      { type: "youtube", src: "" }
+    ],
+    assets: {
+      paper:  "documents/20260317_project_paper.pdf",
+      code: "",
+    },
+  },
+
+  { // 2026-spacedyn
+    id: "2026-thermoviz",
+    category: "personal",
+
+    selected: true,
+    visible: true,
+
+    title: "ThermoViz",
+    members: [{ name: "Beomjun Chung", me: true }],
+    organization: null,
+    period: { start: "2026-01", end: null },
+    // related: { publications: [] },
+
+    keywords: ["Thermal Analysis", "Siemens NX", "CAE", ""],
+    summary: "Structured relay architecture for USB, UART, and CAN with task-based routing and packet parsing.",
+
+    thumbnail: "fig/fig1.png",
+    figures: [
+      { key: "arch",   src: "fig/fig1.png", caption: "Figure 01. Concept or architecture figure." },
+      { key: "impl",   src: "fig/fig2.png", caption: "Figure 02. Main implementation or result figure." },
+      { key: "result", src: "fig/fig3.png", caption: "Figure 03. Experimental result." },
+    ],
+    video: [
+      { type: "youtube", src: "" }
+    ],
+    assets: {
+      paper:  "documents/20260317_project_paper.pdf",
+      code: "",
+    },
+  },
+
+  // 2026
+  { // 2026-thermoviz
+    id: "2026-thermoviz",
+    category: "personal",
+
+    selected: true,
+    visible: true,
+
+    title: "ThermoViz",
+    members: [{ name: "Beomjun Chung", me: true }],
+    organization: null,
+    period: { start: "2026-01", end: null },
+    // related: { publications: [] },
+
+    keywords: ["Thermal Analysis", "Siemens NX", "CAE", ""],
+    summary: "Structured relay architecture for USB, UART, and CAN with task-based routing and packet parsing.",
+
+    thumbnail: "fig/fig1.png",
+    figures: [
+      { key: "arch",   src: "fig/fig1.png", caption: "Figure 01. Concept or architecture figure." },
+      { key: "impl",   src: "fig/fig2.png", caption: "Figure 02. Main implementation or result figure." },
+      { key: "result", src: "fig/fig3.png", caption: "Figure 03. Experimental result." },
+    ],
+    video: [
+      { type: "youtube", src: "" }
+    ],
+    assets: {
+      paper:  "documents/20260317_project_paper.pdf",
+      code: "",
+    },
+  },
+
+  { // 2026-spacedyn
+    id: "2026-thermoviz",
+    category: "personal",
+
+    selected: true,
+    visible: true,
+
+    title: "ThermoViz",
+    members: [{ name: "Beomjun Chung", me: true }],
+    organization: null,
+    period: { start: "2026-01", end: null },
+    // related: { publications: [] },
+
+    keywords: ["Thermal Analysis", "Siemens NX", "CAE", ""],
+    summary: "Structured relay architecture for USB, UART, and CAN with task-based routing and packet parsing.",
+
+    thumbnail: "fig/fig1.png",
+    figures: [
+      { key: "arch",   src: "fig/fig1.png", caption: "Figure 01. Concept or architecture figure." },
+      { key: "impl",   src: "fig/fig2.png", caption: "Figure 02. Main implementation or result figure." },
+      { key: "result", src: "fig/fig3.png", caption: "Figure 03. Experimental result." },
+    ],
+    video: [
+      { type: "youtube", src: "" }
+    ],
+    assets: {
+      paper:  "documents/20260317_project_paper.pdf",
+      code: "",
+    },
+  },
+
+  { // 2026-spacedyn
+    id: "2026-thermoviz",
+    category: "personal",
+
+    selected: true,
+    visible: true,
+
+    title: "ThermoViz",
+    members: [{ name: "Beomjun Chung", me: true }],
+    organization: null,
+    period: { start: "2026-01", end: null },
+    // related: { publications: [] },
+
+    keywords: ["Thermal Analysis", "Siemens NX", "CAE", ""],
+    summary: "Structured relay architecture for USB, UART, and CAN with task-based routing and packet parsing.",
+
+    thumbnail: "fig/fig1.png",
+    figures: [
+      { key: "arch",   src: "fig/fig1.png", caption: "Figure 01. Concept or architecture figure." },
+      { key: "impl",   src: "fig/fig2.png", caption: "Figure 02. Main implementation or result figure." },
+      { key: "result", src: "fig/fig3.png", caption: "Figure 03. Experimental result." },
+    ],
+    video: [
+      { type: "youtube", src: "" }
+    ],
+    assets: {
+      paper:  "documents/20260317_project_paper.pdf",
+      code: "",
+    },
+  },
+
+  { // 2026-spacedyn
+    id: "2026-thermoviz",
+    category: "personal",
+
+    selected: true,
+    visible: true,
+
+    title: "ThermoViz",
+    members: [{ name: "Beomjun Chung", me: true }],
+    organization: null,
+    period: { start: "2026-01", end: null },
+    // related: { publications: [] },
+
+    keywords: ["Thermal Analysis", "Siemens NX", "CAE", ""],
+    summary: "Structured relay architecture for USB, UART, and CAN with task-based routing and packet parsing.",
+
+    thumbnail: "fig/fig1.png",
+    figures: [
+      { key: "arch",   src: "fig/fig1.png", caption: "Figure 01. Concept or architecture figure." },
+      { key: "impl",   src: "fig/fig2.png", caption: "Figure 02. Main implementation or result figure." },
+      { key: "result", src: "fig/fig3.png", caption: "Figure 03. Experimental result." },
+    ],
+    video: [
+      { type: "youtube", src: "" }
+    ],
+    assets: {
+      paper:  "documents/20260317_project_paper.pdf",
+      code: "",
+    },
   },
 ];

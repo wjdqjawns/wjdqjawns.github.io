@@ -241,15 +241,17 @@ function sortByDateDesc(items)
 
 function createItemLinks(kind, item)
 {
-  const links = item.links || {};
+  const assets = item.assets || {};
+  const chip = (label, key) => createLinkChip(label, assetUrl(kind, item, assets[key]));
 
   return [
-    createLinkChip("Paper", assetUrl(kind, item, links.paper)),
-    createLinkChip("Poster", assetUrl(kind, item, links.poster)),
-    createLinkChip("Slides", assetUrl(kind, item, links.slides)),
-    createLinkChip("Code", links.code),
-    createLinkChip("Website", links.website),
-    createLinkChip("Demo", item.demo ? assetUrl(kind, item, item.demo.src) : null),
+    chip("Paper", "paper"),
+    chip("Report", "report"),
+    chip("arXiv", "arxiv"),
+    chip("Poster", "poster"),
+    chip("Slides", "slides"),
+    chip("Code", "code"),
+    chip("Website", "website"),
     item.citation ? createCitationButton() : ""
   ].join("");
 }
@@ -262,37 +264,6 @@ function bindCitation(scope, item)
   citationBtn.addEventListener("click", () => {
     openCitationModal(item.title, item.citation || "");
   });
-}
-
-// metaHtml: kind-specific line under the title (already escaped)
-function createItemCard(kind, item, metaHtml)
-{
-  const article = document.createElement("article");
-  article.className = "entry-card";
-
-  const href = detailUrl(kind, item);
-  const title = escapeHtml(item.title);
-  const keywordText = escapeHtml((item.keywords || []).join(", "));
-
-  article.innerHTML = `
-    <div class="entry-main">
-      <div class="entry-headline">
-        <h3>
-          ${href ? `<a class="text-link strong" href="${href}">${title}</a>` : title}
-        </h3>
-        ${metaHtml ? `<p class="meta">${metaHtml}</p>` : ""}
-      </div>
-
-      ${item.summary ? `<p>${escapeHtml(item.summary)}</p>` : ""}
-
-      ${keywordText ? `<p class="keyword-line"><strong>Keywords:</strong> ${keywordText}</p>` : ""}
-
-      <div class="link-row">${createItemLinks(kind, item)}</div>
-    </div>
-  `;
-
-  bindCitation(article, item);
-  return article;
 }
 
 // ---------------------------------------------------------------------------
