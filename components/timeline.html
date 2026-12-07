@@ -2,20 +2,29 @@
   <li class="tl-row" tabindex="0">
     <span class="tl-year" data-slot="year"></span>
     <div class="tl-body">
-      <p class="tl-headline" data-slot="headline"></p>
-      <div class="tl-detail">
-        <div class="tl-detail-inner">
-          <ul class="tl-events" data-slot="events"></ul>
-          <p class="tl-question" data-part="question">
-            <span class="tl-question-label">Question</span>
-            <span data-slot="question"></span>
-          </p>
-        </div>
+      <p class="tl-title" data-part="title" data-slot="title"></p>
+      <ul class="tl-milestones" data-part="milestones" data-slot="milestones"></ul>
+      <div class="tl-detail" data-part="detail">
+        <div class="tl-detail-inner" data-slot="groups"></div>
       </div>
     </div>
   </li>
 </template>
 
-<template data-item="event">
+<template data-item="milestone">
   <li></li>
+</template>
+
+<template data-item="group">
+  <section class="tl-group">
+    <h4 class="tl-group-title" data-slot="label"></h4>
+    <ul class="tl-items" data-slot="items"></ul>
+  </section>
+</template>
+
+<template data-item="item">
+  <li class="tl-item">
+    <a data-slot="name"></a>
+    <span class="tl-state" data-part="state" data-slot="state"></span>
+  </li>
 </template>

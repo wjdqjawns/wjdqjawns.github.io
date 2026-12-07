@@ -178,6 +178,40 @@
   border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: 22px 24px;
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+}
+
+.entry-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.entry-thumb {
+  position: relative;
+  flex: 0 0 auto;
+  align-self: stretch;          /* top = title top, bottom gap = top gap (card padding) */
+  width: 104px;
+  min-height: 104px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--surface-soft);
+}
+
+.entry-thumb-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 640px) {
+  .entry-card { gap: 14px; padding: 18px; }
+  .entry-thumb { width: 72px; min-height: 72px; }
+  .entry-card:has(.entry-thumb) { min-height: calc(72px + 2 * 18px); }
 }
 
 .entry-headline {
@@ -293,4 +327,172 @@
   margin-top: 8px;
   color: var(--muted);
   font-size: 0.9rem;
+}
+
+/* ===== MY JOURNEY (timeline; Home = compact, About = full) ===== */
+.tl {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.tl {
+  --tl-year-w: 5.5rem;
+  --tl-gap: 1.5rem;
+  --tl-x: calc(var(--tl-year-w) + var(--tl-gap) / 2);   /* center line between year and text */
+}
+
+.tl-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--tl-year-w) minmax(0, 1fr);
+  column-gap: var(--tl-gap);
+  padding: 14px 0;
+  outline: none;
+  cursor: default;
+}
+
+/* vertical line + dot */
+.tl-row::before {
+  content: "";
+  position: absolute;
+  left: var(--tl-x);
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--line);
+}
+
+.tl-row::after {
+  content: "";
+  position: absolute;
+  left: var(--tl-x);
+  top: 24px;
+  width: 9px;
+  height: 9px;
+  margin-left: -4px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 1px solid var(--muted);
+  transition: background 0.2s, transform 0.2s;
+}
+
+.tl-row.is-active::after {
+  background: var(--text);
+  transform: scale(1.4);
+}
+
+.tl-year {
+  justify-self: end;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--muted);
+  transition: color 0.25s ease;
+}
+
+.tl-row.is-active .tl-year {
+  color: var(--text);
+}
+
+.tl-title {
+  margin: 0;
+  font-weight: 600;
+}
+
+/* details open with a height animation (no JS measuring) */
+.tl-detail {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.28s ease;
+}
+
+.tl-detail-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.tl-row.is-active .tl-detail {
+  grid-template-rows: 1fr;
+}
+
+.tl-milestones {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.tl-detail-inner {
+  padding-top: 8px;
+}
+
+.tl-groups,
+.tl-items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.tl-group {
+  margin-top: 8px;
+}
+
+.tl-group-title {
+  margin: 0 0 4px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.tl-item {
+  padding: 2px 0;
+}
+
+.tl-item.is-continuing {
+  color: var(--muted);
+}
+
+.tl-state {
+  margin-left: 8px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* compact (Home): no hover, no detail, smaller year */
+.tl--compact .tl-row { padding: 10px 0; }
+.tl--compact .tl-row::after { top: 18px; }
+.tl--compact .tl-year { font-size: 1rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tl-detail,
+  .tl-row::after {
+    transition: none;
+  }
+}
+
+/* ===== RESEARCH BLOCKS (Home hero) ===== */
+.research-blocks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.research-block {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  font-weight: 500;
+  text-decoration: none;
+  color: var(--text);
+  transition: border-color 0.2s;
+}
+
+.research-block:hover,
+.research-block:focus-visible {
+  border-color: var(--text);
 }

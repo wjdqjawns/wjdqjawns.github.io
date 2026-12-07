@@ -163,4 +163,19 @@ async function renderHeader()
   }
 }
 
-document.addEventListener("DOMContentLoaded", renderHeader);
+// Every page renders the header, so the favicon is attached here instead of in each <head>.
+function ensureFavicon()
+{
+  if (document.querySelector('link[rel~="icon"]')) return;
+
+  const link = document.createElement("link");
+  link.rel = "icon";
+  link.type = "image/png";
+  link.href = "/assets/common/favicon.png";
+  document.head.appendChild(link);
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  ensureFavicon();
+  renderHeader();
+});

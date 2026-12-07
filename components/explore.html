@@ -1,21 +1,25 @@
 <template data-item="explore">
   <div class="explore">
-    <div class="explore-core">
-      <h3 data-slot="center"></h3>
-      <p data-part="tagline" data-slot="tagline"></p>
+    <p class="explore-tagline" data-part="tagline" data-slot="tagline"></p>
+    <div class="explore-graph" data-slot="graph"></div>
+    <ul class="explore-tree" data-slot="tree"></ul>
+    <div class="explore-panel" aria-live="polite">
+      <h3 class="explore-panel-title" data-slot="panel-title"></h3>
+      <ul class="explore-panel-list" data-slot="panel-list"></ul>
     </div>
-
-    <p class="explore-label">Methods</p>
-    <div class="explore-row" data-slot="methods"></div>
-
-    <p class="explore-label">Application fields</p>
-    <div class="explore-row" data-slot="fields"></div>
   </div>
 </template>
 
-<template data-item="node">
-  <div class="explore-node" tabindex="0">
-    <strong class="explore-name" data-slot="name"></strong>
-    <span class="explore-detail" data-part="detail" data-slot="detail"></span>
-  </div>
+<template data-item="tree-item">
+  <li class="tree-item">
+    <button type="button" class="tree-node" data-slot="name"></button>
+    <ul class="tree-children" data-part="children" data-slot="children"></ul>
+  </li>
+</template>
+
+<template data-item="panel-item">
+  <li>
+    <a data-slot="name"></a>
+    <span class="meta" data-slot="meta"></span>
+  </li>
 </template>

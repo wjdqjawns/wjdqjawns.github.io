@@ -19,15 +19,30 @@ type NavItem = {
   children?: { label: string; href: string }[];  // dropdown items
 };
 
+type ExploreNode = {
+  id: string;
+  name: string;
+  parent?: string;        // no parent = research area (connected to the center, shown as a block on Home)
+  keywords?: string[];    // matches projects / publications (word-prefix match on title + keywords)
+};
+
 type About = {
-  journey: { year: number; events: string[]; question?: string }[];
+  journey: {
+    year: number;
+    milestones: string[];   // big events, shown on Home
+    question?: string;      // shown as the row title on About; "" = use the milestones
+  }[];
   explore?: {
-    center: string;
-    tagline?: string;
-    methods: { name: string; detail?: string; links?: string[] }[];  // links = names in fields
-    fields: { name: string; detail?: string }[];
+    center: { name: string; tagline?: string };
+    nodes: ExploreNode[];
+    links?: [string, string][];   // extra connections between node ids
   };
-  beyond?: { title: string; text: string }[];
+};
+
+type Patch = {
+  name: string;
+  file: string;           // assets/common/mission_patch/{file}
+  project?: string;       // id in projects.js; the patch links to that project's page
 };
 
 type Education = {
@@ -82,6 +97,7 @@ type Course = {
   term: 1 | 2 | 3 | 4; // 1 = Spring, 2 = Summer, 3 = Fall, 4 = Winter
   credits: number;
   gpa: number | null;
+  selected?: boolean;
 }
 
 type Person = {
@@ -136,7 +152,8 @@ type Profile = {
 
   introduction: {short: string; long?: string};
   contact: {email?: string; website?: string; github?: string; scholar?: string; linkedin?: string};
-  research: {interests: string[]; focus?: string, statement?: string};
+  research: {statement?: string};
+  patches?: Patch[];
   about?: About;
   education: Education[];
   experience: Experience[];
@@ -170,8 +187,8 @@ type Project = {
 
 type Publication = {
   id: string;             // yyyy-type-venue-name
-  category: "domestic" | "international";
-  type: "conference" | "journal" | "patent";
+  category: "domestic" | "international" | "patent";
+  type: "conference" | "journal";
 
   selected?: boolean;     // shown on the home page (default false)
   visible?: boolean;      // shown in lists (default true) — NOT private, the data file is public
@@ -218,8 +235,10 @@ type Publication = {
 type Media = {
   id: string; // yyyy-project-podcase
   type: "news" | "magazine" | "tv" | "youtube" | "other";
+  selected?: boolean;     // shown on the home page (default false)
 
   title: string;
+  source?: string;        // outlet name (e.g. "연합뉴스")
   date: string;           // "YYYY-MM"
   url: string;
   related?: Related;

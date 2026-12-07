@@ -22,51 +22,60 @@ DB.profile = {
     },
 
     research: {
-        /* Research interests */
-        interests: [
-            "Optimal Control",
-            "Robot ",
-        ],
-
-        /* Research focus */
-        focus: "My research focuses on the modeling, analysis, and control of dynamic systems, with applications in robotics and aerospace engineering. I am particularly interested in developing control algorithms that bridge the gap between theoretical foundations and practical implementations.",
 
         /* Research statement */
         statement: "My research focuses on the modeling, analysis, and control of dynamic systems, with applications in robotics and aerospace engineering. I am particularly interested in developing control algorithms that bridge the gap between theoretical foundations and practical implementations.",
     },
 
-    /* About page (pages/about.html)
-       Who I am     -> introduction.long (falls back to introduction.short)
-       My Journey   -> about.journey   (year, events[], question = the question I had that year; "" = hidden)
-       What I Explore -> about.explore (methods link to fields; hovering one highlights its connections)
-       Beyond Engineering -> about.beyond (empty = section hidden) */
+    patches: [
+        { name: "GBSAT", file: "gbsat_circle.png" },
+        { name: "Nuri-ho 5th Launch", file: "nuri5_circle.png" },
+        { name: "SLEDGE", file: "sledge_circle.png" },
+    ],
+
+    /* About page (pages/about.html) and the Journey on Home
+       journey: Home shows `milestones` (big events, written by hand). About shows `question` as the
+                row title and fills the details (projects / publications / experience / selected courses)
+                automatically from the data by year.
+       explore: graph on About. Nodes without `parent` are research areas (also shown as blocks on Home).
+                `keywords` link a node to projects / publications (word-prefix match on title + keywords).
+                `links` = extra connections [idA, idB]. */
     about: {
         journey: [
-            { year: 2026, events: ["GBSAT & SLEDGE launched on Nuri-5", "MedGuard (IT paper contest)", "OnBSpace Intern (SLEDGE Thermal Analysis)"], question: "How to solve the thermal management problem in CubeSats?" },
-            { year: 2025, events: ["UGRP: two-wheel legged robot (project manager)", "KROC poster: ROS-compatible ERT board"], question: "" },
-            { year: 2024, events: ["CubeSat preliminary thermal analysis", "Personal mobility driver assistance system", "Autonomous car", "KSAS conference: CubeSat on-board computer"], question: "" },
-            { year: 2023, events: ["DHYP: pedestrian-block structural analysis (project manager)"], question: "" },
-            { year: 2022, events: ["Entered DGIST, Mechanical Engineering", "Joined the GBSAT CubeSat team"], question: "" },
+            { year: 2026, milestones: ["GBSAT & SLEDGE launched on Nuri-5", "MedGuard (IT paper contest)", "OnBSpace Intern (SLEDGE Thermal Analysis)"], question: "How to solve the thermal management problem in CubeSats?" },
+            { year: 2025, milestones: ["UGRP: two-wheel legged robot (project manager)", "KROC poster: ROS-compatible ERT board"], question: "How to solve the thermal management problem in CubeSats?" },
+            { year: 2024, milestones: ["VFSPACE(Startup): Wire DED Metal 3D Printing Gantry Robot Development", "CubeSat preliminary thermal analysis", "KSAS conference: CubeSat on-board computer"], question: "How to solve the thermal management problem in CubeSats?" },
+            { year: 2023, milestones: ["DHYP: pedestrian-block structural analysis (project manager)"], question: "How to solve the thermal management problem in CubeSats?" },
+            { year: 2022, milestones: ["Entered DGIST, Mechanical Engineering", "Joined the GBSAT CubeSat team"], question: "How to solve the thermal management problem in CubeSats?" },
         ],
 
         explore: {
-            center: "Dynamic Systems",
-            tagline: "Understanding and shaping the behavior of physical systems",
-            methods: [
-                { name: "Modeling & Simulation", detail: "Physics-based models", links: ["Robotics", "Aerospace", "Mechatronics"] },
-                { name: "Control", detail: "Optimal and model-based control", links: ["Robotics", "Aerospace", "Mechatronics"] },
-                { name: "Estimation", detail: "Sensing and state estimation", links: ["Robotics", "Aerospace"] },
+            center: { name: "Dynamic Systems", tagline: "Understanding and shaping the behavior of physical systems" },
+            nodes: [
+                { id: "control", name: "Control & Estimation" },
+                { id: "optimal-control", name: "Optimal Control", parent: "control", keywords: ["optimal control", "lqr", "mpc"] },
+                { id: "state-estimation", name: "State Estimation", parent: "control", keywords: ["estimation", "kalman", "ahrs", "imu"] },
+
+                { id: "robotics", name: "Robotics" },
+                { id: "legged-robots", name: "Legged Robots", parent: "robotics", keywords: ["legged"] },
+                { id: "tactile-sensing", name: "Tactile Sensing", parent: "robotics", keywords: ["tomography", "ert", "phri", "ros"] },
+                
+
+                { id: "aerospace", name: "Aerospace" },
+                { id: "cubesat-thermal", name: "CubeSat Thermal Control", parent: "aerospace", keywords: ["thermal", "cubesat"] },
+                { id: "onboard-computing", name: "On-board Computing", parent: "aerospace", keywords: ["on-board", "obc", "egse"] },
+
+                { id: "modeling", name: "Modeling & Simulation" },
+                { id: "physics-modeling", name: "Physics-based Modeling", parent: "modeling", keywords: ["simulation", "modeling", "cae", "fem"] },
+                { id: "pedestrian-block", name: "Tactile Sensing", parent: "modeling", keywords: ["cae", "pedestrian", "nonlinear structural analysis"] },
             ],
-            fields: [
-                { name: "Robotics", detail: "Autonomous systems" },
-                { name: "Aerospace", detail: "CubeSat and spacecraft" },
-                { name: "Mechatronics", detail: "Embedded and system integration" },
+            links: [
+                ["optimal-control", "legged-robots"],
+                ["state-estimation", "tactile-sensing"],
+                ["state-estimation", "onboard-computing"],
+                ["physics-modeling", "cubesat-thermal"],
             ],
         },
-
-        beyond: [
-            { title: "Title", text: "One or two sentences." },
-        ],
     },
 
     education: [
@@ -633,6 +642,7 @@ DB.profile = {
                     term: 1,
                     credits: 3,
                     gpa: 4.0,
+                    selected: true,
                 },
 
                 {
@@ -643,6 +653,7 @@ DB.profile = {
                     term: 3,
                     credits: 3,
                     gpa: 4.3,
+                    selected: true,
                 },
                 {
                     title: "Material Properties for Mechanical Applications",
@@ -688,6 +699,7 @@ DB.profile = {
                     term: 3,
                     credits: 3,
                     gpa: 4.3,
+                    selected: true,
                 },
 
                 {
@@ -713,6 +725,7 @@ DB.profile = {
                     term: 1,
                     credits: 3,
                     gpa: 3.3,
+                    selected: true,
                 },
                 {
                     title: "General Theory of Rights Change",
@@ -740,6 +753,7 @@ DB.profile = {
                     term: 1,
                     credits: 3,
                     gpa: 4.0,
+                    selected: true,
                 },
             ]
         },

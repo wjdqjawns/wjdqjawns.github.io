@@ -33,56 +33,45 @@ function getYoutubeEmbedUrl(url)
   return null;
 }
 
-function renderDemo(demo, containerId = "project-demo", sectionId = "demo-section")
+// item.video: [{ type: "youtube" | "file", src }] — entries without a src are skipped.
+// The section (demo-section) is hidden when nothing is left to show.
+function renderVideos(kind, item, containerId = "project-demo", sectionId = "demo-section")
 {
   const container = document.getElementById(containerId);
   const section = document.getElementById(sectionId);
 
   if (!container || !section) return;
 
-  if (!demo || !demo.type || !demo.src)
+  const players = (item.video || []).filter(video => video && video.src).map(video => {
+    if (video.type === "youtube")
+    {
+      const embedUrl = getYoutubeEmbedUrl(video.src);
+      if (!embedUrl) return "";
+
+      return `<div class="video-wrapper">
+        <iframe src="${embedUrl}" title="${escapeHtml(item.title)} video" loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen></iframe>
+      </div>`;
+    }
+
+    if (video.type === "file")
+    {
+      return `<div class="video-wrapper">
+        <video controls preload="metadata"><source src="${assetUrl(kind, item, video.src)}" /></video>
+      </div>`;
+    }
+
+    return "";
+  }).filter(Boolean);
+
+  if (players.length === 0)
   {
     section.style.display = "none";
     return;
   }
 
-  if (demo.type === "youtube")
-  {
-    const embedUrl = getYoutubeEmbedUrl(demo.src);
-
-    if (!embedUrl)
-    {
-      section.style.display = "none";
-      return;
-    }
-
-    container.innerHTML = `
-      <div class="video-wrapper">
-        <iframe
-          src="${embedUrl}"
-          title="Project Demo"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowfullscreen>
-        </iframe>
-      </div>
-    `;
-    return;
-  }
-
-  if (demo.type === "video")
-  {
-    container.innerHTML = `
-      <div class="video-wrapper">
-        <video controls>
-          <source src="${demo.src}" />
-          Your browser does not support the video tag.
-        </video>
-      </div>
-    `;
-    return;
-  }
-
-  section.style.display = "none";
+  container.innerHTML = players.join("");
 }
 
 function setImage(id, src, altText = "")
@@ -457,6 +446,6 @@ function renderItemDetail(kind, item, prefix)
 
   setImage(`${prefix}-thumbnail`, assetUrl(kind, item, item.thumbnail), `${item.title} thumbnail`);
   renderFigureGroups(kind, item);
-  renderDemo(item.demo ? { ...item.demo, src: assetUrl(kind, item, item.demo.src) } : null, `${prefix}-demo`, "demo-section");
+  renderVideos(kind, item, `${prefix}-demo`, "demo-section");
   renderRelated(item);
 }

@@ -27,3 +27,15 @@ async function createBlock({ title, moreHref, moreLabel })
 
   return { element, body: element.querySelector('[data-slot="body"]') };
 }
+
+// Small bordered block (e.g. a research area on Home). href is optional.
+async function createTag(label, href)
+{
+  const fragment = await loadComponentFragment(BLOCK_COMPONENT_PATH);
+  const tag = cloneItem(fragment, "tag");
+
+  tag.textContent = label;
+  if (href) tag.setAttribute("href", href);
+
+  return tag;
+}

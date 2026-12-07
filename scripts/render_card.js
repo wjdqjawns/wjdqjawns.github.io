@@ -65,6 +65,18 @@ async function createCard(kind, item, metaParts, hrefOverride)
   }
   else titleEl.replaceWith(item.title);
 
+  // square thumbnail on the left; removed when there is none or the file fails to load
+  const thumbUrl = item.thumbnail ? assetUrl(kind, item, item.thumbnail) : null;
+  if (thumbUrl)
+  {
+    fillAttr(card, "thumb", "src", thumbUrl);
+    card.querySelector('[data-slot="thumb"]').addEventListener("error", () => removePart(card, "thumb"));
+  }
+  else
+  {
+    removePart(card, "thumb");
+  }
+
   fillMeta(card, metaParts);
 
   if (item.summary) fillSlot(card, "summary", item.summary);

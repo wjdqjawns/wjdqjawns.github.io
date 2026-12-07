@@ -15,7 +15,7 @@ const MEDIA_TYPE_LABEL = {
 
 function mediaMeta(media)
 {
-  return [MEDIA_TYPE_LABEL[media.type] || media.type, formatMonth(media.date)];
+  return [MEDIA_TYPE_LABEL[media.type] || media.type, media.source, formatMonth(media.date)];
 }
 
 async function renderMedia()

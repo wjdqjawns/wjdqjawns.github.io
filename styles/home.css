@@ -33,6 +33,27 @@
   padding-top: 0;
 }
 
+/* mission patches */
+.patches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.patches:empty { display: none; }
+
+.patch { margin: 0; }
+
+.patch__img {
+  display: block;
+  width: 72px;
+  height: 72px;
+  object-fit: contain;   /* every patch gets the same box, whatever its original size */
+}
+
+.patch-link { display: inline-block; }
+
 @media (max-width: 640px) {
   .hero {
     grid-template-columns: 1fr;

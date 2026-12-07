@@ -1,5 +1,5 @@
-// Data consistency check for data/projects.js and data/publications.js
-// Usage: node tools/check.js
+// Data consistency check for data/projects.js, publications.js, media.js and profile.js
+// Usage: node tools/check.js [--skip-assets]   (--skip-assets: do not check that asset files exist)
 //
 // id = pages_detail/{kind}/{category}/{id}.html = assets/{kind}/{category}/{id}/
 const fs = require("fs");
@@ -10,34 +10,37 @@ const ROOT = path.resolve(__dirname, "..");
 const KINDS = ["projects", "publications"];
 const ENUMS = {
   projects:     { category: ["personal", "team"] },
-  publications: { category: ["domestic", "international"], type: ["conference", "journal"], status: ["published", "accepted", "in-review"] },
+  publications: { category: ["domestic", "international"], type: ["conference", "journal", "patent"] },
 };
 const REQUIRED = {
   projects:     ["id", "category", "title", "members", "period", "summary", "keywords"],
-  publications: ["id", "category", "type", "status", "title", "authors", "venue", "date", "summary", "keywords"],
+  publications: ["id", "category", "type", "title", "authors", "date", "summary", "keywords"],
 };
 const PLACEHOLDERS = ["sdfsdf", "\"Test\"", "format-project", "format-publication"];
 
-const errors = [];
-const warnings = [];
-const error = (where, msg) => errors.push(`✗ ${where}: ${msg}`);
-const warn = (where, msg) => warnings.push(`! ${where}: ${msg}`);
+const SKIP_ASSETS = process.argv.includes("--skip-assets");
+
+// Set: the same message (e.g. thumbnail = fig1) is reported once
+const errors = new Set();
+const warnings = new Set();
+const error = (where, msg) => errors.add(`✗ ${where}: ${msg}`);
+const warn = (where, msg) => warnings.add(`! ${where}: ${msg}`);
 
 // load browser data files the same way the page does
 const context = { window: {}, console };
 context.window = context;
 vm.createContext(context);
 
-for (const kind of KINDS)
+for (const name of ["db", "profile", "projects", "publications", "media"])
 {
-  const file = path.join(ROOT, "data", `${kind}.js`);
+  const file = path.join(ROOT, "data", `${name}.js`);
   try
   {
     vm.runInContext(fs.readFileSync(file, "utf8"), context, { filename: file });
   }
   catch (e)
   {
-    error(`data/${kind}.js`, `failed to load — ${e.message}`);
+    error(`data/${name}.js`, `failed to load — ${e.message}`);
   }
 }
 
@@ -52,7 +55,7 @@ function assetUrl(kind, item, p)
 
 function checkFile(where, url)
 {
-  if (url && !fs.existsSync(path.join(ROOT, url))) error(where, `file not found ${url}`);
+  if (!SKIP_ASSETS && url && !fs.existsSync(path.join(ROOT, url))) error(where, `file not found ${url}`);
 }
 
 let count = 0;
@@ -129,12 +132,18 @@ for (const kind of KINDS)
     // assets
     const paths = [
       item.thumbnail,
-      item.demo && item.demo.type === "video" ? item.demo.src : null,
+      ...(item.video || []).filter(v => v.type === "file").map(v => v.src),
       ...(item.figures || []).map(f => f.src),
-      ...Object.values(item.links || {}),
+      ...Object.values(item.assets || {}),
     ].filter(Boolean);
 
     for (const p of paths) checkFile(where, assetUrl(kind, item, p));
+
+    // dates: projects "YYYY-MM" period, publications "YYYY-MM" date
+    const dates = kind === "projects" ? [item.period?.start, item.period?.end] : [item.date];
+    for (const d of dates) if (d && !/^\d{4}-\d{2}$/.test(d)) error(where, `date "${d}" must be YYYY-MM`);
+
+    if ((item.keywords || []).some(k => !k || !k.trim())) warn(where, "keywords contains an empty string");
 
     // related ids
     for (const [relKind, ids] of Object.entries(item.related || {}))
@@ -153,6 +162,17 @@ for (const kind of KINDS)
     }
   }
 
+  // cross-item checks
+  const titles = new Map();
+  for (const item of items)
+  {
+    if (titles.has(item.title)) warn(`${kind}/${item.id}`, `same title as ${titles.get(item.title)}`);
+    else titles.set(item.title, item.id);
+  }
+
+  const selectedCount = items.filter(i => i.selected && i.visible !== false).length;
+  if (selectedCount > 4) warn(`data/${kind}.js`, `${selectedCount} items are selected; Home shows 4`);
+
   // detail pages without a data entry
   const dir = path.join(ROOT, "pages_detail", kind);
   if (fs.existsSync(dir))
@@ -170,6 +190,83 @@ for (const kind of KINDS)
   }
 }
 
+// ---- media ----
+const MEDIA_TYPES = ["news", "magazine", "tv", "youtube", "other"];
+const mediaSeen = new Set();
+
+for (const item of DB.media || [])
+{
+  count++;
+  const where = `media/${item.id}`;
+
+  for (const field of ["id", "type", "title", "date", "url"]) if (!item[field]) error(where, `missing field "${field}"`);
+  if (item.type && !MEDIA_TYPES.includes(item.type)) error(where, `type "${item.type}" not in ${MEDIA_TYPES.join(" | ")}`);
+  if (item.date && !/^\d{4}-\d{2}$/.test(item.date)) error(where, `date "${item.date}" must be YYYY-MM`);
+  if (mediaSeen.has(item.id)) error(where, "duplicate id");
+  mediaSeen.add(item.id);
+
+  for (const [relKind, ids] of Object.entries(item.related || {}))
+  {
+    for (const id of ids) if (!(DB[relKind] || []).some(other => other.id === id)) error(where, `related ${relKind}/${id} not found`);
+  }
+}
+
+// ---- profile ----
+const profile = DB.profile;
+if (!profile) error("data/profile.js", "DB.profile is missing");
+else
+{
+  for (const field of ["name", "image", "cv"])
+  {
+    if (!profile[field]) error("profile", `missing field "${field}"`);
+    else checkFile(`profile.${field}`, profile[field].startsWith("/") ? profile[field] : `/${profile[field]}`);
+  }
+
+  // mission patches
+  (profile.patches || []).forEach(patch => {
+    const where = `profile.patches/${patch.name}`;
+    if (!patch.file) error(where, "missing file");
+    else checkFile(where, `/assets/common/mission_patch/${patch.file}`);
+    if (patch.project && !(DB.projects || []).some(p => p.id === patch.project)) error(where, `project ${patch.project} not found`);
+  });
+
+  // about.journey
+  const journey = profile.about?.journey || [];
+  const years = new Set();
+  journey.forEach(entry => {
+    const where = `profile.about.journey/${entry.year}`;
+    if (!Number.isInteger(entry.year)) error(where, "year must be an integer");
+    if (years.has(entry.year)) error(where, "duplicate year");
+    years.add(entry.year);
+    if (!entry.milestones || entry.milestones.length === 0) warn(where, "no milestones (Home row would be empty)");
+    if (!entry.question) warn(where, "no question (About shows the milestones as the title)");
+  });
+
+  // about.explore
+  const explore = profile.about?.explore;
+  if (explore)
+  {
+    const ids = new Set(explore.nodes.map(n => n.id));
+    if (ids.size !== explore.nodes.length) error("profile.about.explore", "duplicate node id");
+    explore.nodes.forEach(n => {
+      const where = `profile.about.explore/${n.id}`;
+      if (n.parent && !ids.has(n.parent)) error(where, `parent ${n.parent} not found`);
+      if (n.parent && (explore.nodes.find(x => x.id === n.parent)?.parent)) error(where, "only two levels (area -> topic) are drawn");
+      if (n.parent && (!n.keywords || n.keywords.length === 0)) warn(where, "topic has no keywords (no related work)");
+    });
+    (explore.links || []).forEach(([a, b]) => {
+      for (const id of [a, b]) if (!ids.has(id)) error("profile.about.explore.links", `unknown node ${id}`);
+    });
+  }
+
+  (profile.experience || []).forEach(exp => {
+    for (const [relKind, ids] of Object.entries(exp.related || {}))
+    {
+      for (const id of ids) if (!(DB[relKind] || []).some(other => other.id === id)) error(`profile.experience/${exp.org}`, `related ${relKind}/${id} not found`);
+    }
+  });
+}
+
 [...errors, ...warnings].forEach(line => console.log(line));
-console.log(`${errors.length ? "✗" : "✓"} ${count} items, ${errors.length} errors, ${warnings.length} warnings`);
-process.exit(errors.length ? 1 : 0);
+console.log(`${errors.size ? "✗" : "✓"} ${count} items, ${errors.size} errors, ${warnings.size} warnings`);
+process.exit(errors.size ? 1 : 0);

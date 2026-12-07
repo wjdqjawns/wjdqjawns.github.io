@@ -1,12 +1,17 @@
 <template data-item="card">
   <article class="entry-card">
-    <div class="entry-headline">
-      <h3><a class="text-link strong" data-slot="title"></a></h3>
-      <p class="meta" data-part="meta" data-slot="meta"></p>
+    <div class="entry-thumb" data-part="thumb">
+      <img class="entry-thumb-img" data-slot="thumb" alt="" loading="lazy" decoding="async" />
     </div>
-    <p data-part="summary" data-slot="summary"></p>
-    <p class="keyword-line" data-part="keywords"><strong>Keywords:</strong> <span data-slot="keywords"></span></p>
-    <div class="link-row" data-part="links" data-slot="links"></div>
+    <div class="entry-main">
+      <div class="entry-headline">
+        <h3><a class="text-link strong" data-slot="title"></a></h3>
+        <p class="meta" data-part="meta" data-slot="meta"></p>
+      </div>
+      <p data-part="summary" data-slot="summary"></p>
+      <p class="keyword-line" data-part="keywords"><strong>Keywords:</strong> <span data-slot="keywords"></span></p>
+      <div class="link-row" data-part="links" data-slot="links"></div>
+    </div>
   </article>
 </template>
 
